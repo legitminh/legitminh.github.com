@@ -79,6 +79,7 @@
   "choose scrolling and key labels": "chọn cuộn và nhãn phím",
   "set lockstep: false for native mouse and touch scrolling. this preference only changes pointer gestures; overflowing documents keep their keyboard paging controls. customize paging keys on the document, or omit the controls. set platform to auto, mac, windows, or linux for modifier labels. use key_presets or a custom keys array for automatic shortcuts. import key_presets from the package when using the example above.": "đặt lockstep: false để cuộn chuột và cảm ứng thông thường. tùy chọn này chỉ đổi thao tác con trỏ; document có nội dung tràn vẫn giữ các phím cuộn. có thể tùy chỉnh phím cuộn trên document hoặc bỏ các nút điều khiển. đặt platform là auto, mac, windows hoặc linux cho nhãn phím bổ trợ. dùng key_presets hoặc mảng keys riêng để gán phím tự động. nhập key_presets từ gói khi dùng ví dụ trên.",
   "discrete": "discrete",
+  "nhac.ode": "nhac.ode",
   "a keyboard-driven command center built from your own actions.": "trung tâm lệnh bằng bàn phím, tạo từ các thao tác của bạn.",
   "reach apps, files, scripts, and window tools through a small graph of keyboard actions. build your own menus instead of memorizing a growing list of global shortcuts.": "mở ứng dụng, tệp, mã lệnh và công cụ cửa sổ qua một đồ thị nhỏ các thao tác bàn phím. tạo menu riêng thay vì ghi nhớ ngày càng nhiều phím tắt toàn cục.",
   "open and navigate": "mở và điều hướng",
