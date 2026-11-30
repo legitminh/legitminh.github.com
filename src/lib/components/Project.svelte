@@ -9,6 +9,7 @@
       <Card name="notework" projectId="notework" onselect={() => onselect('notework')} />
       <Card name="keyflow" projectId="keyflow" onselect={() => onselect('keyflow')} />
       <Card name="discrete" projectId="discrete" onselect={() => onselect('discrete')} />
+      <Card name="nhac.ode" href="https://legitminh.github.io/nhacode/" />
       <Card href="https://devpost.com/software/waypoint-sc6dbi" name="big red hacks 2026. waypoint" />
       <!-- <Card href="https://legitminh.github.io/notework" name="encryption suite" /> -->
       <Card href="https://legitminh.github.io/archive.legitminh.github.com/" name="previous personal site" />
