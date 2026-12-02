@@ -4,6 +4,7 @@
   import Grid from '$lib/components/Grid.svelte';
   import ScreenBrowser from '$lib/components/ScreenBrowser.svelte';
   import SettingsLink from '$lib/components/SettingsLink.svelte';
+  import SectionLink from '$lib/components/SectionLink.svelte';
   import type { ScreenId } from '$lib/data/screens';
   let active = $state<ScreenId | null>(null);
   let themeName = $derived(state_theme.theme_id === 'system' ? 'system' : themes[state_theme.theme_id]?.colorScheme ?? 'system');
@@ -18,9 +19,9 @@
     <LineText> <h1>minh.website</h1> </LineText>
     <nav class="home-nav" aria-label={t("main navigation")}>
     <LineText><Link href="#about">{t("about")}</Link></LineText>
-    <LineText><Link href="#list.project">{t("list.project")}</Link></LineText>
+    <LineText><SectionLink id="list.project">{t("list.project")}</SectionLink></LineText>
     <LineText><Link href="#blog">{t("blog")}</Link></LineText>
-    <LineText><SettingsLink /></LineText>
+    <LineText><SettingsLink inPage /></LineText>
     </nav>
   </div>
   <div id="list.project">

@@ -1,9 +1,17 @@
 <script lang="ts">
   import { Link } from '@legitminh/keyflow';
   import { t } from '$lib/i18n.svelte';
+  import SectionLink from './SectionLink.svelte';
+  // on the home display the settings are further down the same page, so scroll instead of flooding
+  let { inPage = false }: { inPage?: boolean } = $props();
 </script>
 
-<Link href="#list.setting"><span aria-hidden="true">⚙</span><span class="sr-only">{t('settings')}</span></Link>
+{#snippet label()}<span aria-hidden="true">⚙</span><span class="sr-only">{t('settings')}</span>{/snippet}
+{#if inPage}
+  <SectionLink id="list.setting">{@render label()}</SectionLink>
+{:else}
+  <Link href="#list.setting">{@render label()}</Link>
+{/if}
 
 <style>
   .sr-only {
