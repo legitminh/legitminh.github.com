@@ -5,6 +5,7 @@
 </script>
   <div class="cards">
     <div class="interior">
+      <Card name="chaos gallery" href="https://legitminh.com/chaos.gallery/" />
       <Card name="siêu việt" href="https://legitminh.github.io/sieuviet.site/" />
       <Card name="notework" projectId="notework" onselect={() => onselect('notework')} />
       <Card name="keyflow" projectId="keyflow" onselect={() => onselect('keyflow')} />
