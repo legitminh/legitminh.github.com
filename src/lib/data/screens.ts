@@ -19,7 +19,6 @@ export const contentScreens = {
   'project/audio_player': { name: "audio player", parent: 'list.project', load: () => import('$lib/screens/project_audio_player.svelte') },
   'project/net_zero_hero': { name: "net zero hero", parent: 'list.project', load: () => import('$lib/screens/project_net_zero_hero.svelte') },
   'project/pep_website': { name: "pep website", parent: 'list.project', load: () => import('$lib/screens/project_pep_website.svelte') },
-  'project/pomodoro': { name: "pomodoro", parent: 'list.project', load: () => import('$lib/screens/project_pomodoro.svelte') },
   'project/piano_game': { name: "piano game", parent: 'list.project', load: () => import('$lib/screens/project_piano_game.svelte') },
   'project/youtube_randomize': { name: "youtube randomize", parent: 'list.project', load: () => import('$lib/screens/project_youtube_randomize.svelte') }
 };
