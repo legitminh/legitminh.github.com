@@ -1,7 +1,6 @@
 import type { ProjectId } from './projects';
 
 export const contentScreens = {
-  'about': { name: "about", parent: '', load: () => import('$lib/screens/about.svelte') },
   'blog': { name: "blog", parent: '', load: () => import('$lib/screens/blog.svelte') },
   'blog/10_grade_campaign': { name: "10 grade campaign", parent: 'blog', load: () => import('$lib/screens/blog_10_grade_campaign.svelte') },
   'blog/9_grade_campaign': { name: "9 grade campaign", parent: 'blog', load: () => import('$lib/screens/blog_9_grade_campaign.svelte') },

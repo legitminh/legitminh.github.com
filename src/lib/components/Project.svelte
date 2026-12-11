@@ -40,6 +40,7 @@
   .cards {
     display: block;
     width: 100%;
+    max-width: calc(var(--min-box) * 20);
     box-sizing: border-box;
     /* ensure left and right spacing from viewport are exactly the desired value */
     padding-left: calc(var(--min-box) / 4);

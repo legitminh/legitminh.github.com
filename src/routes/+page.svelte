@@ -5,6 +5,8 @@
   import ScreenBrowser from '$lib/components/ScreenBrowser.svelte';
   import SettingsLink from '$lib/components/SettingsLink.svelte';
   import SectionLink from '$lib/components/SectionLink.svelte';
+  import About from '$lib/screens/about.svelte';
+  import Contacts from '$lib/components/Contacts.svelte';
   import type { ScreenId } from '$lib/data/screens';
   let active = $state<ScreenId | null>(null);
   let themeName = $derived(state_theme.theme_id === 'system' ? 'system' : themes[state_theme.theme_id]?.colorScheme ?? 'system');
@@ -18,11 +20,15 @@
   <div class="content">
     <LineText> <h1>minh.website</h1> </LineText>
     <nav class="home-nav" aria-label={t("main navigation")}>
-    <LineText><Link href="#about">{t("about")}</Link></LineText>
+    <LineText><SectionLink id="list.contact">{t("contacts")}</SectionLink></LineText>
     <LineText><SectionLink id="list.project">{t("list.project")}</SectionLink></LineText>
     <LineText><Link href="#blog">{t("blog")}</Link></LineText>
     <LineText><SettingsLink inPage /></LineText>
     </nav>
+  </div>
+  <div id="about">
+    <LineText><h2>{t("about")}</h2></LineText>
+    <About />
   </div>
   <div id="list.project">
     <LineText><h2>{t("list.project")}</h2></LineText>
@@ -30,6 +36,10 @@
   {/if}
   <ScreenBrowser bind:active />
   {#if !active}
+  <div id="list.contact">
+    <LineText><h2>{t("contacts")}</h2></LineText>
+    <Contacts />
+  </div>
   <div id="list.setting">
     <LineText><h2 aria-label={t('settings')}>⚙</h2></LineText>
     <LineText><div class="language-selector"><SubKeyframe
