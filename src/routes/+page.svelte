@@ -1,6 +1,6 @@
 <script lang="ts">
   import { LineText, min_box, lockstep_scrolling, ButtonPositional, SubKeyframe, themes, state_theme, set_theme_id, Link, Document, KeypathToggle } from '@legitminh/keyflow';
-  import { t, language, setLanguage } from '$lib/i18n.svelte';
+  import { t, language, languages, languageNames, languageTags, setLanguage, type Language } from '$lib/i18n.svelte';
   import Grid from '$lib/components/Grid.svelte';
   import ScreenBrowser from '$lib/components/ScreenBrowser.svelte';
   import SettingsLink from '$lib/components/SettingsLink.svelte';
@@ -43,15 +43,12 @@
   <div id="list.setting">
     <LineText><h2 aria-label={t('settings')}>⚙</h2></LineText>
     <LineText><div class="language-selector"><SubKeyframe
-      label={`${t('language')}: ${language.current === 'vi' ? 'tiếng việt' : 'english'} ▾`}
+      label={`${t('language')}: ${languageNames[language.current]} ▾`}
       backLabel={t('back')}
-      items={[
-        { id: 'en', label: 'english', on_select: () => setLanguage('en') },
-        { id: 'vi', label: 'tiếng việt', on_select: () => setLanguage('vi') }
-      ]}
+      items={languages.map((id) => ({ id, label: languageNames[id], on_select: () => setLanguage(id) }))}
     >
       {#snippet itemDisplay(item)}
-        <span lang={item.id} aria-current={language.current === item.id ? 'true' : undefined}>{item.label}{language.current === item.id ? ' ✓' : ''}</span>
+        <span lang={languageTags[item.id as Language]} aria-current={language.current === item.id ? 'true' : undefined}>{item.label}{language.current === item.id ? ' ✓' : ''}</span>
       {/snippet}
     </SubKeyframe></div></LineText>
     <LineText><p aria-live="polite">{t('choose the site language. your choice is saved on this device.')}</p></LineText>
