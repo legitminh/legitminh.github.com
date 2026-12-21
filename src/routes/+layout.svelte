@@ -26,6 +26,8 @@
 </Keyflow>
 
 <style>
+  /* keyflow's page width: menus and the project cards fill the viewport up to it. */
+  :global(:root) { --keyflow-page-width: calc(var(--min-box) * 30); }
   /* Headings inherit the body's one-box line-height, which is shorter than their
      font size, so wrapped lines overlap. Give them two boxes per line and take the
      extra half box off each margin, so a one-line heading sits exactly where it did. */
