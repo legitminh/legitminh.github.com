@@ -1,7 +1,7 @@
 <!-- an animated explanation of rabit. everything drawn is a function of one clock, so pausing and stepping need no extra state. -->
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { ButtonPositional, LineText } from '@legitminh/keyflow';
+  import { Button, LineText } from '@legitminh/keyflow';
   import { t as translate } from '$lib/i18n.svelte';
   import vietnamese from '$lib/locales/screens/project_rabit.vi.json';
   const t = (source: string) => translate(source, vietnamese);
@@ -173,10 +173,11 @@
     {#each dots as [x, y]}<circle class="dot" cx={x} cy={y} r="7" />{/each}
   </svg>
 
+  <!-- links hold a key only while visible; a priority keeps them from shifting these keys. -->
   <LineText><div class="controls">
-    <ButtonPositional on_close={() => { playing = !playing; }}>{playing ? t("pause") : t("play")}</ButtonPositional>
-    <ButtonPositional on_close={() => step(-1)}>{t("previous step")}</ButtonPositional>
-    <ButtonPositional on_close={() => step(1)}>{t("next step")}</ButtonPositional>
+    <Button priority={-3} on_close={() => { playing = !playing; }}>{playing ? t("pause") : t("play")}</Button>
+    <Button priority={-2} on_close={() => step(-1)}>{t("previous step")}</Button>
+    <Button priority={-1} on_close={() => step(1)}>{t("next step")}</Button>
   </div></LineText>
   <!-- every caption takes up the same space, so the page never moves -->
   <LineText><div class="captions">

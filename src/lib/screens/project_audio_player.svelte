@@ -7,6 +7,7 @@
 
   let mp3_url = $state<string | null>(null);
   let filename = $state<string | null>(null);
+  let paused = $state(false);
   let request: AbortController | null = null;
 
   // the server returns { filename, data } where data is the base64 encoded mp3
@@ -44,15 +45,9 @@
     <Button on_close={next}>{t("new mp3")}</Button>
   </LineText>
   {#if mp3_url}
-  <audio autoplay controls src={mp3_url} onended={next}></audio>
+  <audio autoplay src={mp3_url} bind:paused onended={next}></audio>
+  <LineText><Button on_close={() => { paused = !paused; }}>{t(paused ? 'play' : 'pause')}</Button></LineText>
   {/if}
   {#if filename}
   <LineText>{filename}</LineText>
   {/if}
-
-<style>
-  audio {
-    display: block;
-    width: 100%;
-  }
-</style>

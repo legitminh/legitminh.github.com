@@ -2,12 +2,13 @@
   import { t as translate } from '$lib/i18n.svelte';
   import vietnamese from '$lib/locales/screens/project_pep_website.vi.json';
   const t = (source: string) => translate(source, vietnamese);
-  import { LineText } from '@legitminh/keyflow';
+  import { Link, LineText } from '@legitminh/keyflow';
 
 </script>
 
    
   <LineText>{t("website i am making for passion exploration project, a non-profit organization based in gwinnett county.")}</LineText>
+  <LineText><Link href="https://www.pepgeorgia.org/">{t("open the site by itself")} ↗</Link></LineText>
   <iframe title={t("pep website")} src="https://www.pepgeorgia.org/"></iframe>
 
 <style>

@@ -4,9 +4,11 @@
   import { afterNavigate } from '$app/navigation';
   import { Keyflow, key_presets, scroll_to_hash } from '@legitminh/keyflow';
   import '@legitminh/keyflow/styles.css';
+  import { adoptOldPreferences, boxSize, storagePrefix } from '$lib/preferences';
   import favicon from '$lib/assets/favicon.svg';
 
   let { children } = $props();
+  adoptOldPreferences();
   onMount(initializeLanguage);
   $effect(() => { document.documentElement.lang = languageTags[language.current]; });
 
@@ -21,7 +23,7 @@
   <link rel="icon" href={favicon} />
 </svelte:head>
 
-<Keyflow options={{ storagePrefix: '', keys: key_presets.alphanumeric, keypathVisible: 'auto' }}>
+<Keyflow options={{ storagePrefix, keys: key_presets.alphanumeric, keypathVisible: 'auto', themeId: 'system', minBox: boxSize.initial }}>
   {@render children()}
 </Keyflow>
 

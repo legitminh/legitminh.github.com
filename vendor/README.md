@@ -1,6 +1,6 @@
 # Keyflow package
 
-`legitminh-keyflow-0.27.2.tgz` is the installable distribution of `@legitminh/keyflow`, downloaded from the official [v0.27.2 GitHub release](https://github.com/legitminh/keyflow/releases/tag/v0.27.2). Its SHA-256 is `3c72d54e04f308f822bd7aaa002c4f629e5078e8bcc3e34b404370837bcda595`.
+`legitminh-keyflow-0.36.0.tgz` is the installable distribution of `@legitminh/keyflow`, downloaded from the official [v0.36.0 GitHub release](https://github.com/legitminh/keyflow/releases/tag/v0.36.0). Its SHA-256 is `c9451d4862a6f0223bc00cb6c1699f4c2275acf05ab9bab6ed066818f152f492`.
 
 It contains the compiled JavaScript, Svelte components, TypeScript declarations, CSS, and integration README. It contains no site content or build-time dependency on the sibling repository. The source repository has its own Git history, demo, tests, and CI workflow.
 
