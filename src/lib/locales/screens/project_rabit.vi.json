@@ -9,7 +9,6 @@
   "good to know": "nên biết",
   "everything stays on your mac. macos asks before rabit may capture system audio or use the microphone, and nothing is saved or sent.": "mọi thứ ở lại trên máy mac của bạn. macos sẽ hỏi trước khi cho rabit thu âm thanh hệ thống hoặc dùng micro, và không có gì được lưu hay gửi đi.",
   "the slowest output sets the pace, so one bluetooth speaker delays them all. on a macbook pro with a jbl go 4, that is about 180 ms.": "thiết bị chậm nhất quyết định nhịp chung, nên một loa bluetooth sẽ làm tất cả trễ theo. trên macbook pro với loa jbl go 4, độ trễ là khoảng 180 ms.",
-  "rabit needs macos 14.4 or later. there is no public download yet.": "rabit cần macos 14.4 trở lên. hiện chưa có bản tải công khai.",
   "your computer normally plays to one output.": "bình thường máy tính chỉ phát ra một thiết bị.",
   "rabit takes the sound before it plays, and copies it to every output you switch on. no driver needed.": "rabit lấy âm thanh trước khi phát, rồi chép sang mọi thiết bị bạn bật. không cần cài driver.",
   "some outputs are slower. bluetooth plays the same beat late, and you hear an echo.": "có thiết bị chậm hơn. bluetooth phát cùng một nhịp nhưng trễ, nên bạn nghe thấy tiếng vọng.",
@@ -24,5 +23,12 @@
   "pause": "tạm dừng",
   "play": "phát",
   "previous step": "bước trước",
-  "next step": "bước sau"
+  "next step": "bước sau",
+  "download for mac": "tải cho mac",
+  "version 0.1.0, 4 mb. needs an apple silicon mac with macos 14.4 or later.": "phiên bản 0.1.0, 4 mb. cần máy mac chip apple silicon chạy macos 14.4 trở lên.",
+  "install": "cài đặt",
+  "open the downloaded file and drag rabit into applications.": "mở tệp vừa tải và kéo rabit vào applications.",
+  "open rabit. macos will block it, because it is not notarized by apple. close the message.": "mở rabit. macos sẽ chặn vì ứng dụng chưa được apple công chứng. đóng thông báo đó.",
+  "go to system settings → privacy & security, scroll down and choose open anyway. this is needed once for each version.": "vào system settings → privacy & security, cuộn xuống và chọn open anyway. mỗi phiên bản chỉ cần làm một lần.",
+  "switch on your outputs, and allow system audio recording when macos asks.": "bật các thiết bị bạn muốn, và cho phép ghi âm thanh hệ thống khi macos hỏi."
 }
