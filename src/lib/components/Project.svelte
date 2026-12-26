@@ -11,6 +11,7 @@
       <Card name="keyflow" projectId="keyflow" onselect={() => onselect('keyflow')} />
       <Card name="discrete" projectId="discrete" onselect={() => onselect('discrete')} />
       <Card name="pomodoro" href="https://legitminh.com/pomodoro/?c=1680,240" />
+      <Card href="#project/rabit" projectId="project/rabit" name="rabit" visualization="/images/projects/rabit.png" />
       <Card name="nhac.ode" href="https://legitminh.github.io/nha.code/" />
       <Card href="https://devpost.com/software/waypoint-sc6dbi" name="big red hacks 2026. waypoint" />
       <!-- <Card href="https://legitminh.github.io/notework" name="encryption suite" /> -->
