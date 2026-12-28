@@ -17,6 +17,7 @@ export const projectCards: ProjectCard[] = [
   { name: 'discrete', guide: 'discrete' },
   { name: 'tallyhand', href: '#project/tallyhand' },
   { name: 'pomodoro', href: 'https://legitminh.com/pomodoro/?c=1680,240' },
+  { name: 'rabit', href: '#project/rabit', visualization: '/images/projects/rabit.png' },
   { name: 'nhac.ode', href: 'https://legitminh.github.io/nha.code/' },
   { name: 'big red hacks 2026. waypoint', href: 'https://devpost.com/software/waypoint-sc6dbi' },
   // { name: 'encryption suite', href: 'https://legitminh.github.io/notework' },

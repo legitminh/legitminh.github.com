@@ -84,9 +84,9 @@ export const projects: ProjectGuide[] = [
     github: 'https://github.com/legitminh/keyflow',
     usage: [
       { title: 'use the controls', text: 'click or tap a button, or press its displayed key sequence and release. enter letters in order; escape clears an unfinished sequence. text fields keep normal typing. try the button below with your pointer or its displayed shortcut.' },
-      { title: 'add your first button', text: 'after installing the package, mount one keyflow root and one document for the page. import the stylesheet once. buttonpositional gets a shortcut while visible.', code: `<script lang="ts">\n  import { Keyflow, Document, ButtonPositional }\n    from '@legitminh/keyflow';\n  import '@legitminh/keyflow/styles.css';\n  let count = $state(0);\n</script>\n\n<Keyflow>\n  <Document>\n    <ButtonPositional on_close={() => count++}>\n      count: {count}\n    </ButtonPositional>\n  </Document>\n</Keyflow>` },
+      { title: 'add your first button', text: 'after installing the package, mount one keyflow root and one document for the page. import the stylesheet once. a button keeps its shortcut while the page scrolls.', code: `<script lang="ts">\n  import { Keyflow, Document, Button }\n    from '@legitminh/keyflow';\n  import '@legitminh/keyflow/styles.css';\n  let count = $state(0);\n</script>\n\n<Keyflow options={{ keypathVisible: 'auto' }}>\n  <Document scrollKeys={{ down: '1', up: '2' }}>\n    <Button on_close={() => count++}>\n      count: {count}\n    </Button>\n  </Document>\n</Keyflow>` },
       { title: 'add an interaction', items: [
-        'button: keep an automatically assigned shortcut while mounted. buttonpositional: register while visible.',
+        'button: the default. it keeps its shortcut while mounted. buttonpositional: only while visible, for pages with more controls than keys.',
         'staticbutton: assign a fixed key sequence. textbox: enter a dedicated text-editing frame.',
         'inputframe: isolate a menu, dialog, or picker so only the active frame handles input.',
         'sliders: drag the dot, or hold a control’s shortcut to move; release to stop.'

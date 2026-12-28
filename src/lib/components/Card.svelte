@@ -6,6 +6,7 @@
     onselect?: () => void; projectId?: string;
   } = $props();
   import { Link, ButtonPositional, must_view, flood_covered } from '@legitminh/keyflow';
+  // home has more cards than keys, so only the visible cards take a shortcut.
   // a project guide is a new display, so let the paint cover the screen before opening it, like a link does
   async function select() {
     await flood_covered();

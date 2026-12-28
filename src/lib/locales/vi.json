@@ -63,9 +63,7 @@
   "use the controls": "dùng các điều khiển",
   "click or tap a button, or press its displayed key sequence and release. enter letters in order; escape clears an unfinished sequence. text fields keep normal typing. try the button below with your pointer or its displayed shortcut.": "nhấp hoặc chạm nút, hoặc nhấn chuỗi phím hiển thị rồi nhả. nhập các chữ theo thứ tự; escape xóa chuỗi chưa hoàn tất. ô văn bản vẫn gõ bình thường. thử nút dưới đây bằng chuột hoặc phím tắt hiển thị.",
   "add your first button": "thêm nút đầu tiên",
-  "after installing the package, mount one keyflow root and one document for the page. import the stylesheet once. buttonpositional gets a shortcut while visible.": "sau khi cài gói, gắn một keyflow gốc và một document cho trang. nhập tệp kiểu dáng một lần. buttonpositional nhận phím tắt khi hiển thị.",
   "add an interaction": "thêm một tương tác",
-  "button: keep an automatically assigned shortcut while mounted. buttonpositional: register while visible.": "button: giữ phím tắt tự gán trong suốt thời gian được gắn. buttonpositional: đăng ký khi hiển thị.",
   "staticbutton: assign a fixed key sequence. textbox: enter a dedicated text-editing frame.": "staticbutton: gán chuỗi phím cố định. textbox: vào khung chỉnh sửa văn bản riêng.",
   "inputframe: isolate a menu, dialog, or picker so only the active frame handles input.": "inputframe: tách menu, hộp thoại hoặc bộ chọn để chỉ khung đang hoạt động xử lý nhập liệu.",
   "sliders: drag the dot, or hold a control’s shortcut to move; release to stop.": "thanh trượt: kéo điểm, hoặc giữ phím tắt của điều khiển để di chuyển; nhả để dừng.",
@@ -241,6 +239,7 @@
   "net zero hero": "net zero hero",
   "piano game": "trò chơi piano",
   "pomodoro": "pomodoro",
+  "rabit": "rabit",
   "github": "github",
   "itch.io": "itch.io",
   "discord server": "máy chủ discord",
@@ -292,5 +291,12 @@
   "kinds": "loại",
   "projects": "dự án",
   "{count} of {total}": "{count} trên {total}",
-  "nothing matches. try fewer words or another kind.": "không có kết quả. hãy thử ít từ hơn hoặc loại khác."
+  "nothing matches. try fewer words or another kind.": "không có kết quả. hãy thử ít từ hơn hoặc loại khác.",
+  "after installing the package, mount one keyflow root and one document for the page. import the stylesheet once. a button keeps its shortcut while the page scrolls.": "sau khi cài gói, gắn một keyflow gốc và một document cho trang. nhập tệp kiểu dáng một lần. button giữ nguyên phím tắt khi cuộn trang.",
+  "button: the default. it keeps its shortcut while mounted. buttonpositional: only while visible, for pages with more controls than keys.": "button: lựa chọn mặc định, giữ phím tắt trong suốt thời gian được gắn. buttonpositional: chỉ khi hiển thị, dành cho trang có nhiều điều khiển hơn số phím.",
+  "size": "kích thước",
+  "reset size": "đặt lại kích thước",
+  "play": "phát",
+  "pause": "tạm dừng",
+  "open the site by itself": "mở riêng trang này"
 }
