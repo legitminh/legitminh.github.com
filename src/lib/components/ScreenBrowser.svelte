@@ -2,6 +2,7 @@
   import { onMount, tick } from 'svelte';
   import { t, localizedImage } from '$lib/i18n.svelte';
   import { Button, ExitButton, pane_scrolls, LineText, Link, Image, state_viewport, scroll_to, scroll_to_hash } from '@legitminh/keyflow';
+  import PageMetadata from './PageMetadata.svelte';
   import Project from './Project.svelte';
   import GuideSection from './GuideSection.svelte';
   import ReleaseDownloads from './ReleaseDownloads.svelte';
@@ -187,6 +188,7 @@
         {/each}
       {/if}
     </div>
+    <PageMetadata id={project.id} />
     {@render exitAfterContent()}
   </article>
 {:else if contentScreen}
@@ -198,6 +200,7 @@
     {:then module}
       {@const Screen = module.default}
       <Screen />
+      {#if active && active !== 'blog'}<PageMetadata id={active} />{/if}
     {:catch}
       <LineText><p>{t("this screen could not be loaded.")}</p><Button on_close={() => window.location.reload()}>{t("retry")}</Button></LineText>
     {/await}

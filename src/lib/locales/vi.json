@@ -298,5 +298,15 @@
   "reset size": "đặt lại kích thước",
   "play": "phát",
   "pause": "tạm dừng",
-  "open the site by itself": "mở riêng trang này"
+  "open the site by itself": "mở riêng trang này",
+  "metadata": "thông tin về bài",
+  "birthdate": "ngày ra đời",
+  "revised": "sửa ngày",
+  "author": "tác giả",
+  "minh": "minh",
+  "AI assisted": "có ⟦AI⟧ hỗ trợ",
+  "translated from": "dịch từ",
+  "respelled by rule from": "chuyển chính tả theo quy tắc từ",
+  "tags": "thẻ",
+  "AI translated": "⟦AI⟧ dịch"
 }

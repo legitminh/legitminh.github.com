@@ -4,9 +4,17 @@ import { parse } from 'svelte/compiler';
 import { projects, pwaInstallation, nativeInstallation, discreteInstallation, noteworkInstallation } from '../src/lib/data/projects.ts';
 import { contentScreens } from '../src/lib/data/screens.ts';
 import { projectCards } from '../src/lib/data/cards.ts';
+import { documents } from '../src/lib/data/documents.ts';
 
 const catalog = JSON.parse(fs.readFileSync('src/lib/locales/vi.json', 'utf8'));
 for (const name of fs.readdirSync('src/lib/locales/screens')) Object.assign(catalog, JSON.parse(fs.readFileSync(`src/lib/locales/screens/${name}`, 'utf8')));
+// every localization states who made it, in documents.ts.
+const recorded = new Set(Object.entries(documents).filter(([, record]) => record.texts.vi).map(([id]) => `${id.replaceAll('/', '_')}.vi.json`));
+const unrecorded = fs.readdirSync('src/lib/locales/screens').filter(name => !recorded.has(name));
+if (unrecorded.length) {
+  console.error(`no authorship in src/lib/data/documents.ts for: ${unrecorded.join(', ')}`);
+  process.exit(1);
+}
 const needed = new Set();
 const neutral = new Set(['minh.website', 'github ↗']);
 const normalize = text => text.replace(/\s+/g, ' ').trim();
