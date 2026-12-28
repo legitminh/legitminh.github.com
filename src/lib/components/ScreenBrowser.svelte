@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { t, localizedImage } from '$lib/i18n.svelte';
-  import { ButtonPositional, StaticButton, LineText, Link, Image, state_viewport, scroll_to, scroll_to_hash } from '@legitminh/keyflow';
+  import { ButtonPositional, ExitButton, LineText, Link, Image, state_viewport, scroll_to, scroll_to_hash } from '@legitminh/keyflow';
   import Project from './Project.svelte';
   import GuideSection from './GuideSection.svelte';
   import ReleaseDownloads from './ReleaseDownloads.svelte';
@@ -88,7 +88,7 @@
 
 {#if project}
   <article class="project-screen">
-    <LineText><StaticButton keys="esc" on_close={back}>← {t("all projects")}</StaticButton><SettingsLink /></LineText>
+    <LineText><ExitButton label={t("all projects")} on_close={back} /><SettingsLink /></LineText>
     <header>
       <LineText><h1 bind:this={heading} tabindex="-1">{project.name}</h1></LineText>
       <LineText><p>{t(project.goal)}</p></LineText>
@@ -167,7 +167,7 @@
   </article>
 {:else if contentScreen}
   <article class="content-screen">
-    <LineText><StaticButton keys="esc" on_close={back}>← {t(contentScreen.parent === 'list.project' ? 'all projects' : contentScreen.parent === 'blog/nan' ? 'nan' : contentScreen.parent || 'home')}</StaticButton></LineText>
+    <LineText><ExitButton label={t(contentScreen.parent === 'list.project' ? 'all projects' : contentScreen.parent === 'blog/nan' ? 'nan' : contentScreen.parent || 'home')} on_close={back} /></LineText>
     <LineText><h1 bind:this={heading} tabindex="-1">{t(contentScreen.name)}</h1></LineText>
     {#await contentScreen.load()}
       <LineText><p role="status">{t("loading…")}</p></LineText>

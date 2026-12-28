@@ -286,5 +286,11 @@
   "web app": "ứng dụng web",
   "no download needed. open notework in a browser, or install it as a web app (pwa) with the steps below.": "không cần tải xuống. mở notework trong trình duyệt, hoặc cài thành ứng dụng web (pwa) theo các bước bên dưới.",
   "open the notework web app": "mở ứng dụng web notework",
-  "new notes use the app’s own storage. to work on existing computer files, use the notework app, or chrome or edge, and choose app settings → add existing folder/file. select the folders or files you want to connect. app storage and connected computer files are separate sources.": "ghi chú mới dùng bộ nhớ riêng của ứng dụng. để làm việc với tệp có sẵn trên máy, dùng ứng dụng notework, hoặc chrome hay edge, rồi chọn app settings → add existing folder/file. chọn các thư mục hoặc tệp muốn kết nối. bộ nhớ ứng dụng và tệp đã kết nối trên máy là các nguồn riêng biệt."
+  "new notes use the app’s own storage. to work on existing computer files, use the notework app, or chrome or edge, and choose app settings → add existing folder/file. select the folders or files you want to connect. app storage and connected computer files are separate sources.": "ghi chú mới dùng bộ nhớ riêng của ứng dụng. để làm việc với tệp có sẵn trên máy, dùng ứng dụng notework, hoặc chrome hay edge, rồi chọn app settings → add existing folder/file. chọn các thư mục hoặc tệp muốn kết nối. bộ nhớ ứng dụng và tệp đã kết nối trên máy là các nguồn riêng biệt.",
+  "search": "tìm kiếm",
+  "search projects and blog": "tìm dự án và bài viết",
+  "kinds": "loại",
+  "projects": "dự án",
+  "{count} of {total}": "{count} trên {total}",
+  "nothing matches. try fewer words or another kind.": "không có kết quả. hãy thử ít từ hơn hoặc loại khác."
 }

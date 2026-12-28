@@ -1,0 +1,9 @@
+{
+  "tallyhand": "tallyhand",
+  "automated trading agents on solana. each agent trades from its own on-chain vault, and only within limits the owner sets and signs in phantom.": "các tác tử giao dịch tự động trên solana. mỗi tác tử giao dịch từ kho on-chain riêng của nó, và chỉ trong giới hạn mà chủ sở hữu đặt và ký trong phantom.",
+  "the vault is an anchor program: one account per owner and agent. the agent can swap only between assets the vault holds, at most a set amount per trade, once per interval. funds can only leave the vault back to the owner.": "kho là một chương trình anchor: mỗi cặp chủ sở hữu và tác tử có một tài khoản. tác tử chỉ có thể hoán đổi giữa các tài sản kho đang giữ, tối đa một mức đã đặt cho mỗi giao dịch, mỗi khoảng thời gian một lần. tiền chỉ có thể rời kho để trở về chủ sở hữu.",
+  "copy trading follows wallets with strong records. it ranks them on 3-month, 6-month, and 1-year results, backtests the rules against holding sol, then paper trades with a signed, hash-chained ledger before any real money moves.": "giao dịch sao chép theo dõi các ví có thành tích tốt. nó xếp hạng ví theo kết quả 3 tháng, 6 tháng và 1 năm, kiểm thử ngược các quy tắc so với việc giữ sol, rồi giao dịch giả lập với sổ cái được ký và nối chuỗi băm trước khi dùng tiền thật.",
+  "the backend is a rust api server with postgres and the solana program. the frontend is a keyboard-first sveltekit app built with keyflow.": "backend gồm máy chủ api viết bằng rust, postgres và chương trình solana. frontend là ứng dụng sveltekit ưu tiên bàn phím, xây dựng bằng keyflow.",
+  "backend repository": "kho mã backend",
+  "frontend repository": "kho mã frontend"
+}

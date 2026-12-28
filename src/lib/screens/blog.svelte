@@ -7,6 +7,7 @@
    
   <div class="cards">
     <div class="interior">
+      <Card href="#blog/peoplelism" name="peoplelism" />
       <Card href="#blog/nhalang_low_abstraction" name="nhalang low abstraction" />
       <Card href="#blog/nhalang_high_abstraction" name="nhalang high abstraction" />
       <Card href="#blog/detachment" name="detachment" />

@@ -4,6 +4,7 @@
   import { afterNavigate } from '$app/navigation';
   import { Keyflow, key_presets, scroll_to_hash } from '@legitminh/keyflow';
   import '@legitminh/keyflow/styles.css';
+  import '@fontsource-variable/noto-sans';
   import favicon from '$lib/assets/favicon.svg';
 
   let { children } = $props();
@@ -21,7 +22,7 @@
   <link rel="icon" href={favicon} />
 </svelte:head>
 
-<Keyflow options={{ storagePrefix: '', keys: key_presets.alphanumeric, keypathVisible: 'auto' }}>
+<Keyflow options={{ storagePrefix: '', keys: key_presets.alphanumeric, keypathVisible: 'auto', fonts: { text: 'Noto Sans Variable', keypath: 'Noto Sans Variable' } }}>
   {@render children()}
 </Keyflow>
 

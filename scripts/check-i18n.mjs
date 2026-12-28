@@ -3,6 +3,7 @@ import path from 'node:path';
 import { parse } from 'svelte/compiler';
 import { projects, pwaInstallation, nativeInstallation, discreteInstallation, noteworkInstallation } from '../src/lib/data/projects.ts';
 import { contentScreens } from '../src/lib/data/screens.ts';
+import { projectCards } from '../src/lib/data/cards.ts';
 
 const catalog = JSON.parse(fs.readFileSync('src/lib/locales/vi.json', 'utf8'));
 for (const name of fs.readdirSync('src/lib/locales/screens')) Object.assign(catalog, JSON.parse(fs.readFileSync(`src/lib/locales/screens/${name}`, 'utf8')));
@@ -10,12 +11,12 @@ const needed = new Set();
 const neutral = new Set(['minh.website', 'github ↗']);
 const normalize = text => text.replace(/\s+/g, ' ').trim();
 function data(value, key = '') {
-  if (['code', 'href', 'id', 'github', 'app', 'src'].includes(key)) return;
+  if (['code', 'href', 'id', 'github', 'app', 'src', 'guide', 'visualization'].includes(key)) return;
   if (typeof value === 'string') needed.add(normalize(value));
   else if (Array.isArray(value)) value.forEach(x => data(x, key));
   else if (value) Object.entries(value).forEach(([key, x]) => data(x, key));
 }
-data(projects); data(pwaInstallation); data(nativeInstallation); data(discreteInstallation); data(noteworkInstallation);
+data(projects); data(pwaInstallation); data(nativeInstallation); data(discreteInstallation); data(noteworkInstallation); data(projectCards);
 Object.values(contentScreens).forEach(screen => needed.add(screen.name));
 const raw = [];
 function scan(file) {

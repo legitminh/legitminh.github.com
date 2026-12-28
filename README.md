@@ -17,30 +17,30 @@ the production build is a static site in `build/`. github pages deployment remai
 
 keyflow's standalone local repository is at `../keyflow`. this website consumes `@legitminh/keyflow` through the versioned archive in `vendor/`, so a clean checkout can build without the sibling repository or an npm publication.
 
-the site uses **keyflow 0.32.0**, vendored from its [github release](https://github.com/legitminh/keyflow/releases/tag/v0.32.0).
+the site uses **keyflow 0.40.1**, vendored from its [github release](https://github.com/legitminh/keyflow/releases/tag/v0.40.1). text and shortcut labels use noto sans, self-hosted through `@fontsource-variable/noto-sans`.
 
 `src/routes/+layout.svelte` imports the package stylesheet and mounts `Keyflow`. it also supplies the sveltekit navigation hook. the empty storage prefix preserves existing visitors' saved preferences. `keypathVisible: 'auto'` shows shortcut key labels on computers and hides them on phones and tablets (key colors stay as an indicator); the settings list exposes keyflow's `KeypathToggle` so visitors can switch either way, and their choice is saved. `key_presets.alphanumeric` assigns shortcuts from all 36 alphanumeric keys, in the order `abcdefghijklmnopqrstuvwxyz0123456789`. the layout sets keyflow's `--keyflow-page-width` to 30 boxes; menus and the project cards fill the viewport up to it, and the cards wrap only when the next one would pass it. pages import the shared `Document`, buttons, links, and layout primitives (`LineText`, `Indent`, and `Image`) directly from the package.
 
-links, the theme toggle, and the home page's settings use visibility-based positional controls; their shortcuts update as controls enter or leave view. the audio player's `Button` controls use automatic positional ordering and stay registered offscreen until unmounted. the project guides use a persistent `StaticButton` for escape/back, and all guide actions use keyflow controls. keyboard paging remains available and smoothly animated whenever the document overflows. both pointer modes use the same native scroll position. screen restoration uses keyflow’s `scroll_to()` api. the pointer preference only changes wheel/touch paging.
+links, the theme toggle, and the home page's settings use visibility-based positional controls; their shortcuts update as controls enter or leave view. the audio player's `Button` controls use automatic positional ordering and stay registered offscreen until unmounted. the project guides use a persistent keyflow `ExitButton` (⎋, bound to escape) for back, and all guide actions use keyflow controls. keyboard paging remains available and smoothly animated whenever the document overflows. both pointer modes use the same native scroll position. screen restoration uses keyflow’s `scroll_to()` api. the pointer preference only changes wheel/touch paging.
 
 site content, project cards, media, navigation destinations, and the decorative `Grid` effect stay in this repository.
 
 ## project guides
 
-all internal navigation opens hash-based screens within the home page, including about, the blog index and posts, older projects, and the recent project guides. the old path urls remain as redirects. `src/lib/components/ScreenBrowser.svelte` loads screen modules on demand; one shared keyflow document stays mounted. the grid background runs only on the main screen. hashes such as `#project/notework/installation/ios` support direct links, reloads, and browser back without separate content pages. legacy screen metadata lives in `src/lib/data/screens.ts`, and extracted content lives in `src/lib/screens/`. usage, configuration, and installation are separate screens. content lives in `src/lib/data/projects.ts`.
+all internal navigation opens hash-based screens within the home page, including about, the blog index and posts, older projects, and the recent project guides. the old path urls remain as redirects. `src/lib/components/ScreenBrowser.svelte` loads screen modules on demand; one shared keyflow document stays mounted. the grid background runs only on the main screen. hashes such as `#project/notework/installation/ios` support direct links, reloads, and browser back without separate content pages. legacy screen metadata lives in `src/lib/data/screens.ts`, and extracted content lives in `src/lib/screens/`. usage, configuration, and installation are separate screens. content lives in `src/lib/data/projects.ts`. the project cards share one list in `src/lib/data/cards.ts`. search (`/` on the home page) indexes those cards, the project guides' sections, and every blog post in english, quốc ngữ, and siêw việt; `src/lib/search.ts` builds the index the first time search opens.
 
 siêu việt downloads read public assets from `legitminh/vietmoi` github releases, including development prereleases, and select the newest matching build. ubuntu `.deb` files are recognized alongside other linux naming schemes. if the api is unavailable, `publishedRelease` retains verified, versioned release-asset links. update that fallback only after the corresponding release is published.
 
 to update keyflow from a published release, download its installable archive into `vendor/` (use the new version):
 
 ```sh
-curl -fL https://github.com/legitminh/keyflow/releases/download/v0.32.0/legitminh-keyflow-0.32.0.tgz -o vendor/legitminh-keyflow-0.32.0.tgz
+curl -fL https://github.com/legitminh/keyflow/releases/download/v0.40.1/legitminh-keyflow-0.40.1.tgz -o vendor/legitminh-keyflow-0.40.1.tgz
 ```
 
 install the published archive from this website's directory (use its new version):
 
 ```sh
-pnpm add ./vendor/legitminh-keyflow-0.32.0.tgz
+pnpm add ./vendor/legitminh-keyflow-0.40.1.tgz
 pnpm check
 pnpm build
 ```

@@ -8,9 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/noto-sans':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@legitminh/keyflow':
-        specifier: file:vendor/legitminh-keyflow-0.32.0.tgz
-        version: file:vendor/legitminh-keyflow-0.32.0.tgz(svelte@5.56.10(@typescript-eslint/types@8.62.1))
+        specifier: file:vendor/legitminh-keyflow-0.40.1.tgz
+        version: file:vendor/legitminh-keyflow-0.40.1.tgz(svelte@5.56.10(@typescript-eslint/types@8.62.1))
       gh-pages:
         specifier: ^6.3.0
         version: 6.3.0
@@ -117,6 +120,9 @@ packages:
     resolution: {integrity: sha512-+CNAzxglkrpNf/kKywqQfk74QjtceuOE7Qm+AF8miRvPF/wmmK5+OJOgVh3AVTT3RP2mH3+FOaxlE5v72owk0A==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
+  '@fontsource-variable/noto-sans@6.0.0':
+    resolution: {integrity: sha512-fww9BuRXNVZvC0clVIkEo4wNAAuE0evMGOzm8/ZgETjBh0a1GUHLfImlFGvUlopL+6Fu6hGCr2i4dctNTB68DA==}
+
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
     engines: {node: '>=18.18.0'}
@@ -153,9 +159,9 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@legitminh/keyflow@file:vendor/legitminh-keyflow-0.32.0.tgz':
-    resolution: {integrity: sha512-HkLC0IWbbhXRlJ48sMg3BdMcc3ihj2IAe3URGYa3uEFQr4YoN2CvtFhdi93pwoceK0jHMbTwqSbx+sCMnHIbIA==, tarball: file:vendor/legitminh-keyflow-0.32.0.tgz}
-    version: 0.32.0
+  '@legitminh/keyflow@file:vendor/legitminh-keyflow-0.40.1.tgz':
+    resolution: {integrity: sha512-vMbiu2ucJEnqEP8IWD74mYz77Ud1NIaf6gLccTVSEznlInpvyMzcMA5BweqU4OqFjq+bT6UNcOnXcLIvA/BDSQ==, tarball: file:vendor/legitminh-keyflow-0.40.1.tgz}
+    version: 0.40.1
     engines: {node: '>=22'}
     peerDependencies:
       svelte: ^5.56.10
@@ -1238,6 +1244,8 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
+  '@fontsource-variable/noto-sans@6.0.0': {}
+
   '@humanfs/core@0.19.2':
     dependencies:
       '@humanfs/types': 0.15.0
@@ -1273,7 +1281,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  '@legitminh/keyflow@file:vendor/legitminh-keyflow-0.32.0.tgz(svelte@5.56.10(@typescript-eslint/types@8.62.1))':
+  '@legitminh/keyflow@file:vendor/legitminh-keyflow-0.40.1.tgz(svelte@5.56.10(@typescript-eslint/types@8.62.1))':
     dependencies:
       svelte: 5.56.10(@typescript-eslint/types@8.62.1)
 

@@ -7,6 +7,7 @@
   import SectionLink from '$lib/components/SectionLink.svelte';
   import About from '$lib/screens/about.svelte';
   import Contacts from '$lib/components/Contacts.svelte';
+  import Search from '$lib/components/Search.svelte';
   import type { ScreenId } from '$lib/data/screens';
   let active = $state<ScreenId | null>(null);
   let themeName = $derived(state_theme.theme_id === 'system' ? 'system' : themes[state_theme.theme_id]?.colorScheme ?? 'system');
@@ -19,6 +20,7 @@
   {#if !active}
   <div class="content">
     <LineText> <h1>minh.website</h1> </LineText>
+    <LineText><Search /></LineText>
     <nav class="home-nav" aria-label={t("main navigation")}>
     <LineText><SectionLink id="list.contact">{t("contacts")}</SectionLink></LineText>
     <LineText><SectionLink id="list.project">{t("list.project")}</SectionLink></LineText>
