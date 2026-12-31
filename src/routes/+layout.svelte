@@ -1,17 +1,21 @@
 <script lang="ts">
-  import { tick, onMount } from 'svelte';
+  import { tick, onMount, untrack } from 'svelte';
   import { language, languageTags, initializeLanguage } from '$lib/i18n.svelte';
   import { afterNavigate } from '$app/navigation';
-  import { Keyflow, key_presets, scroll_to_hash } from '@legitminh/keyflow';
+  import { Keyflow, key_presets, language as keyflowLanguage, scroll_to_hash } from '@legitminh/keyflow';
   import '@legitminh/keyflow/styles.css';
-  import '@fontsource-variable/noto-sans';
   import { adoptOldPreferences, boxSize, storagePrefix } from '$lib/preferences';
   import favicon from '$lib/assets/favicon.svg';
 
   let { children } = $props();
   adoptOldPreferences();
   onMount(initializeLanguage);
-  $effect(() => { document.documentElement.lang = languageTags[language.current]; });
+  // keyflow's own labels follow the site's language.
+  $effect(() => {
+    const chosen = language.current;
+    untrack(() => keyflowLanguage.set(chosen));
+    document.documentElement.lang = languageTags[chosen];
+  });
 
   // Router integration belongs to the host; Keyflow also supports plain Svelte apps.
   afterNavigate(async () => {
@@ -24,7 +28,7 @@
   <link rel="icon" href={favicon} />
 </svelte:head>
 
-<Keyflow options={{ storagePrefix, keys: key_presets.alphanumeric, keypathVisible: 'auto', themeId: 'system', minBox: boxSize.initial, fonts: { text: 'Noto Sans Variable', keypath: 'Noto Sans Variable' } }}>
+<Keyflow options={{ storagePrefix, keys: key_presets.alphanumeric, keypathVisible: 'auto', themeId: 'system', minBox: boxSize.initial }}>
   {@render children()}
 </Keyflow>
 

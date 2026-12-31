@@ -37,8 +37,7 @@
 		"vite": "^8.0.16"
 	},
 	"dependencies": {
-		"@fontsource-variable/noto-sans": "^6.0.0",
-		"@legitminh/keyflow": "file:vendor/legitminh-keyflow-0.40.1.tgz",
+		"@legitminh/keyflow": "file:vendor/legitminh-keyflow-0.44.0.tgz",
 		"gh-pages": "^6.3.0"
 	}
 }
