@@ -1,6 +1,8 @@
 <script lang="ts">
-  import { LineText, min_box, lockstep_scrolling, ButtonPositional, SubKeyframe, themes, state_theme, set_theme_id, Link, Document, KeypathToggle } from '@legitminh/keyflow';
-  import { t, language, languages, languageNames, languageTags, setLanguage, type Language } from '$lib/i18n.svelte';
+  import { LineText, min_box, lockstep_scrolling, ButtonPositional, themes, state_theme, set_theme_id, Link, Document, KeypathToggle } from '@legitminh/keyflow';
+  import { t } from '$lib/i18n.svelte';
+  import Toolbar from '$lib/components/Toolbar.svelte';
+  import LanguageMenu from '$lib/components/LanguageMenu.svelte';
   import Grid from '$lib/components/Grid.svelte';
   import ScreenBrowser from '$lib/components/ScreenBrowser.svelte';
   import SettingsLink from '$lib/components/SettingsLink.svelte';
@@ -15,6 +17,7 @@
   const themeName = (id: (typeof themeIds)[number]) => id === 'system' ? 'system' : themes[id].name;
   const scale = (factor: number) => min_box.set(Math.min(boxSize.most, Math.max(boxSize.least, Math.round(min_box.value * factor))));
 </script>
+<Toolbar {active} />
 <!-- the home page has more controls than keys, so only the visible ones take a shortcut (the positional variants). -->
 <Document {scrollKeys}>
   {#if !active}
@@ -44,15 +47,7 @@
   </div>
   <div id="list.setting">
     <LineText><h2 aria-label={t('settings')}>⚙</h2></LineText>
-    <LineText><SubKeyframe
-      label={`${t('language')}: ${languageNames[language.current]} ▾`}
-      backLabel={t('back')}
-      items={languages.map((id) => ({ id, label: languageNames[id], on_select: () => setLanguage(id) }))}
-    >
-      {#snippet itemDisplay(item)}
-        <span lang={languageTags[item.id as Language]} aria-current={language.current === item.id ? 'true' : undefined}>{item.label}{language.current === item.id ? ' ✓' : ''}</span>
-      {/snippet}
-    </SubKeyframe></LineText>
+    <LineText><LanguageMenu named /></LineText>
     <LineText><p aria-live="polite">{t('choose the site language. your choice is saved on this device.')}</p></LineText>
     <LineText><div class="choices" role="group" aria-label={t('theme')}>
       {#each themeIds as id}
