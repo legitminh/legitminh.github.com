@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import { t, localizedImage } from '$lib/i18n.svelte';
-  import { Button, ExitButton, pane_scrolls, LineText, Link, Image, state_viewport, scroll_to, scroll_to_hash } from '@legitminh/keyflow';
+  import { Button, LineText, Link, Image, state_viewport, scroll_to, scroll_to_hash } from '@legitminh/keyflow';
   import PageMetadata from './PageMetadata.svelte';
   import Project from './Project.svelte';
   import GuideSection from './GuideSection.svelte';
@@ -19,13 +19,6 @@
   let platform = $state<Platform>('macos');
   let project = $derived(projects.find(p => p.id === active));
   let contentScreen = $derived(active && isContentScreen(active) ? contentScreens[active] : null);
-  const parentNames: Record<string, string> = { '': 'home', 'list.project': 'all projects', 'blog/nan': 'nan' };
-  let exitLabel = $derived.by(() => {
-    const parent = contentScreen ? contentScreen.parent : 'list.project';
-    return t(parentNames[parent] ?? parent);
-  });
-  let scrolls = $state(false);
-  let lastExit = $state<HTMLElement>();
   let heading = $state<HTMLHeadingElement>();
   let count = $state(0);
   let currentHash = '';
@@ -75,22 +68,6 @@
     window.location.hash = `project/${id}/usage`;
   }
 
-  function back() {
-    window.location.hash = contentScreen ? contentScreen.parent : 'list.project';
-  }
-
-  // a screen that scrolls repeats its exit after the content, so nobody has to scroll back up to leave.
-  $effect(() => {
-    const { viewport, world } = state_viewport;
-    const page = viewport?.parentElement;
-    if (!active || !world || !page) return;
-    const measure = () => { scrolls = pane_scrolls(page, world, lastExit); };
-    const observer = new ResizeObserver(measure);
-    observer.observe(world);
-    observer.observe(page);
-    return () => observer.disconnect();
-  });
-
   onMount(() => {
     platform = detectPlatform();
     void readHash(true);
@@ -106,13 +83,9 @@
   <meta name="description" content={t(project?.goal ?? contentScreen?.name ?? 'projects by minh: notework, siêu việt, keyflow, discrete, and more.')} />
 </svelte:head>
 
-{#snippet exitAfterContent()}
-  {#if scrolls}<div bind:this={lastExit}><LineText><ExitButton keys={null} on_close={back} label={exitLabel} /></LineText></div>{/if}
-{/snippet}
-
 {#if project}
   <article class="project-screen">
-    <LineText><ExitButton on_close={back} label={exitLabel} /><SettingsLink /></LineText>
+    <LineText><SettingsLink /></LineText>
     <header>
       <LineText><h1 bind:this={heading} tabindex="-1">{project.name}</h1></LineText>
       <LineText><p>{t(project.goal)}</p></LineText>
@@ -189,11 +162,9 @@
       {/if}
     </div>
     <PageMetadata id={project.id} />
-    {@render exitAfterContent()}
   </article>
 {:else if contentScreen}
   <article class="content-screen">
-    <LineText><ExitButton on_close={back} label={exitLabel} /></LineText>
     <LineText><h1 bind:this={heading} tabindex="-1">{t(contentScreen.name)}</h1></LineText>
     {#await contentScreen.load()}
       <LineText><p role="status">{t("loading…")}</p></LineText>
@@ -204,7 +175,6 @@
     {:catch}
       <LineText><p>{t("this screen could not be loaded.")}</p><Button on_close={() => window.location.reload()}>{t("retry")}</Button></LineText>
     {/await}
-    {@render exitAfterContent()}
   </article>
 {:else}
   <Project onselect={open} />
