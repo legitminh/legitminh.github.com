@@ -38,6 +38,7 @@ export const documents: Record<DocumentId, DocumentRecord> = {
   'blog/chocolate_fondue': { texts: { en: minh, ...translated } },
   'blog/detachment': { birthdate: '2024.12.21', revised: '2024.12.29', texts: { en: minh, ...translated } },
   'blog/hag': { texts: { en: minh, ...translated } },
+  'blog/happinessmaxing': { texts: { en: minh, 'vi-sieuviet': minh, vi: { by: 'rule', how: 'respelled', from: 'vi-sieuviet' } } },
   'blog/infinity': { texts: { en: minh, ...translated } },
   'blog/nan': { texts: { en: minh, ...translated } },
   'blog/nan/proof': { texts: { en: minh, ...translated } },

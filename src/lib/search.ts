@@ -8,7 +8,7 @@ export type SearchKind = 'project' | 'blog';
 export const searchKinds: SearchKind[] = ['project', 'blog'];
 
 /** a source string and the catalog that translates it, so a result shows in the current language through t(). */
-export interface Phrase { source: string; local?: Record<string, string> }
+export interface Phrase { source: string; local?: Record<string, string>; authored?: Record<string, string> }
 
 export interface SearchEntry {
   href: string;
@@ -38,7 +38,7 @@ function spellings(phrase: Phrase): string {
   let result = folded.get(phrase);
   if (result !== undefined) return result;
   const vietnamese = phrase.local?.[normalize(phrase.source)] ?? catalog[normalize(phrase.source)];
-  result = fold([phrase.source, vietnamese, vietnamese && toSieuviet(vietnamese)].filter(Boolean).join(' \n '));
+  result = fold([phrase.source, vietnamese, vietnamese && toSieuviet(vietnamese), phrase.authored?.[normalize(phrase.source)]].filter(Boolean).join(' \n '));
   folded.set(phrase, result);
   return result;
 }
@@ -59,6 +59,7 @@ function screenStrings(source: string): string[] {
 
 const screenSources = import.meta.glob<string>('./screens/*.svelte', { query: '?raw', import: 'default' });
 const screenCatalogs = import.meta.glob<Record<string, string>>('./locales/screens/*.vi.json', { import: 'default' });
+const authoredCatalogs = import.meta.glob<Record<string, string>>('./locales/sieuviet/*.json', { import: 'default' });
 
 let index: Promise<SearchEntry[]> | undefined;
 /** builds the index the first time search opens, so the home page loads no screen text. */
@@ -70,11 +71,12 @@ async function build(): Promise<SearchEntry[]> {
   const entries: SearchEntry[] = [];
   const screens = await Promise.all(Object.entries(contentScreens).map(async ([id, screen]) => {
     const file = id.replace(/\//g, '_');
-    const [source, local] = await Promise.all([
+    const [source, local, authored] = await Promise.all([
       screenSources[`./screens/${file}.svelte`]?.() ?? '',
-      screenCatalogs[`./locales/screens/${file}.vi.json`]?.() ?? {}
+      screenCatalogs[`./locales/screens/${file}.vi.json`]?.() ?? {},
+      authoredCatalogs[`./locales/sieuviet/${file}.json`]?.()
     ]);
-    return { id, screen, body: screenStrings(source).map((text) => ({ source: text, local })) };
+    return { id, screen, body: screenStrings(source).map((text) => ({ source: text, local, authored })) };
   }));
   const byHref = new Map(screens.map((entry) => [`#${entry.id}`, entry]));
 

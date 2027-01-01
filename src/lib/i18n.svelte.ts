@@ -14,7 +14,7 @@ export const languageStorageKey = 'minh.website.language';
 const catalog: Record<string, string> = vietnamese;
 
 const converted = new Map<string, string>();
-/** the interface's vietnamese spelling of a quốc ngữ string. siêw việt is never written by hand; ⟦…⟧ keeps a quoted quốc ngữ word. */
+/** the interface's vietnamese spelling of a quốc ngữ string. siêw việt is not written by hand, except a text minh wrote in it (locales/sieuviet); ⟦…⟧ keeps a quoted quốc ngữ word. */
 function spelled(text: string): string {
   if (language.current !== 'vi-sieuviet') return unmarked(text);
   let result = converted.get(text);
@@ -22,10 +22,11 @@ function spelled(text: string): string {
   return result;
 }
 
-/** Source-language strings also form the English catalog. Code and URLs stay intact. */
-export function t(source: string, local: Record<string, string> = {}): string {
+/** Source-language strings also form the English catalog. Code and URLs stay intact. authored holds siêw việt that minh wrote, shown as written. */
+export function t(source: string, local: Record<string, string> = {}, authored: Record<string, string> = {}): string {
   if (language.current === 'en') return source;
   const key = source.replace(/\s+/g, ' ').trim();
+  if (language.current === 'vi-sieuviet' && authored[key] !== undefined) return authored[key];
   const translated = local[key] ?? catalog[key];
   if (translated === undefined) return source;
   return `${/^\s/.test(source) ? ' ' : ''}${spelled(translated)}${/\s$/.test(source) ? ' ' : ''}`;

@@ -11,7 +11,7 @@
   let box = $state<TextBoxController>();
   const results = $derived(search(entries, query, kinds));
   const total = $derived(entries.filter((entry) => !entry.section && (!kinds.size || kinds.has(entry.kind))).length);
-  const say = (phrase: Phrase) => t(phrase.source, phrase.local);
+  const say = (phrase: Phrase) => t(phrase.source, phrase.local, phrase.authored);
   const kindNames: Record<SearchKind, string> = { project: 'projects', blog: 'blog' };
 
   function load() {

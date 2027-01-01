@@ -7,6 +7,7 @@ export const contentScreens = {
   'blog/chocolate_fondue': { name: "chocolate fondue", parent: 'blog', load: () => import('$lib/screens/blog_chocolate_fondue.svelte') },
   'blog/detachment': { name: "detachment", parent: 'blog', load: () => import('$lib/screens/blog_detachment.svelte') },
   'blog/hag': { name: "hag", parent: 'blog', load: () => import('$lib/screens/blog_hag.svelte') },
+  'blog/happinessmaxing': { name: "happinessmaxing", parent: 'blog', load: () => import('$lib/screens/blog_happinessmaxing.svelte') },
   'blog/infinity': { name: "infinity", parent: 'blog', load: () => import('$lib/screens/blog_infinity.svelte') },
   'blog/nan': { name: "nan", parent: 'blog', load: () => import('$lib/screens/blog_nan.svelte') },
   'blog/nan/proof': { name: "proof", parent: 'blog/nan', load: () => import('$lib/screens/blog_nan_proof.svelte') },
