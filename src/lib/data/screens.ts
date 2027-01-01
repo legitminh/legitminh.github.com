@@ -3,6 +3,7 @@ import type { ProjectId } from './projects';
 export const contentScreens = {
   'blog': { name: "blog", parent: '', load: () => import('$lib/screens/blog.svelte') },
   'blog/10_grade_campaign': { name: "10 grade campaign", parent: 'blog', load: () => import('$lib/screens/blog_10_grade_campaign.svelte') },
+  'blog/2026_annual_summary': { name: "2026 annual summary", parent: 'blog', load: () => import('$lib/screens/blog_2026_annual_summary.svelte') },
   'blog/9_grade_campaign': { name: "9 grade campaign", parent: 'blog', load: () => import('$lib/screens/blog_9_grade_campaign.svelte') },
   'blog/chocolate_fondue': { name: "chocolate fondue", parent: 'blog', load: () => import('$lib/screens/blog_chocolate_fondue.svelte') },
   'blog/detachment': { name: "detachment", parent: 'blog', load: () => import('$lib/screens/blog_detachment.svelte') },

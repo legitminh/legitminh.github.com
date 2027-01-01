@@ -7,6 +7,7 @@
    
   <div class="cards">
     <div class="interior">
+      <Card href="#blog/2026_annual_summary" name="2026 annual summary" />
       <Card href="#blog/happinessmaxing" name="happinessmaxing" />
       <Card href="#blog/peoplelism" name="peoplelism" />
       <Card href="#blog/nhalang_low_abstraction" name="nhalang low abstraction" />

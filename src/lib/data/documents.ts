@@ -34,6 +34,7 @@ const translated: Pick<DocumentRecord['texts'], 'vi' | 'vi-sieuviet'> = {
 export const documents: Record<DocumentId, DocumentRecord> = {
   'about': { texts: { en: minh, ...translated } },
   'blog/10_grade_campaign': { texts: { en: minh, ...translated } },
+  'blog/2026_annual_summary': { birthdate: '2026.12.31', texts: { en: minh, ...translated } },
   'blog/9_grade_campaign': { texts: { en: minh, ...translated } },
   'blog/chocolate_fondue': { texts: { en: minh, ...translated } },
   'blog/detachment': { birthdate: '2024.12.21', revised: '2024.12.29', texts: { en: minh, ...translated } },
